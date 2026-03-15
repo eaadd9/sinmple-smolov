@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -9,661 +8,292 @@
   @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
 
 :root {
-–bg: #0a0a0a;
-–surface: #141414;
-–surface2: #1e1e1e;
-–border: #2a2a2a;
-–accent: #e8ff00;
-–accent2: #ff4444;
-–text: #f0f0f0;
-–text-muted: #666;
-–text-dim: #999;
-–green: #00d97e;
-–orange: #ff8c00;
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface2: #1e1e1e;
+  --border: #2a2a2a;
+  --accent: #e8ff00;
+  --accent2: #ff4444;
+  --text: #f0f0f0;
+  --text-muted: #666;
+  --text-dim: #999;
+  --green: #00d97e;
+  --orange: #ff8c00;
 }
 
-- { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-background: var(–bg);
-color: var(–text);
-font-family: ‘Noto Sans JP’, sans-serif;
-min-height: 100vh;
-overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans JP', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-/* SCREENS */
 .screen { display: none; min-height: 100vh; }
 .screen.active { display: flex; flex-direction: column; }
 
-/* ===== SETUP SCREEN ===== */
-#screen-setup {
-padding: 0;
-background: var(–bg);
-}
+#screen-setup { padding: 0; background: var(--bg); }
 
 .setup-header {
-padding: 48px 24px 32px;
-border-bottom: 1px solid var(–border);
-background: var(–surface);
+  padding: 48px 24px 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
 }
-
 .setup-header .label {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 11px;
-letter-spacing: 4px;
-color: var(–accent);
-margin-bottom: 8px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--accent);
+  margin-bottom: 8px;
 }
-
 .setup-header h1 {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 52px;
-line-height: 0.9;
-letter-spacing: 2px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  line-height: 0.9;
+  letter-spacing: 2px;
 }
-
-.setup-header h1 span {
-color: var(–accent);
-}
-
+.setup-header h1 span { color: var(--accent); }
 .setup-header p {
-margin-top: 16px;
-font-size: 13px;
-color: var(–text-dim);
-line-height: 1.7;
-font-weight: 300;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.7;
+  font-weight: 300;
 }
 
-.setup-body {
-padding: 32px 24px;
-flex: 1;
-}
+.setup-body { padding: 32px 24px; flex: 1; }
 
-.input-group {
-margin-bottom: 32px;
-}
-
+.input-group { margin-bottom: 32px; }
 .input-group label {
-display: block;
-font-size: 11px;
-letter-spacing: 3px;
-color: var(–accent);
-font-family: ‘Bebas Neue’, sans-serif;
-margin-bottom: 12px;
+  display: block;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  font-family: 'Bebas Neue', sans-serif;
+  margin-bottom: 12px;
 }
-
 .input-group .sublabel {
-font-size: 12px;
-color: var(–text-muted);
-margin-bottom: 12px;
-font-weight: 300;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  font-weight: 300;
 }
 
-.rm-input-row {
-display: flex;
-align-items: center;
-gap: 12px;
-}
-
+.rm-input-row { display: flex; align-items: center; gap: 12px; }
 .rm-input {
-background: var(–surface2);
-border: 1px solid var(–border);
-color: var(–text);
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 48px;
-width: 160px;
-padding: 12px 16px;
-text-align: center;
-outline: none;
--moz-appearance: textfield;
-transition: border-color 0.2s;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  width: 160px;
+  padding: 12px 16px;
+  text-align: center;
+  outline: none;
+  -moz-appearance: textfield;
+  transition: border-color 0.2s;
 }
-
 .rm-input::-webkit-inner-spin-button,
 .rm-input::-webkit-outer-spin-button { -webkit-appearance: none; }
-
-.rm-input:focus {
-border-color: var(–accent);
-}
-
+.rm-input:focus { border-color: var(--accent); }
 .rm-unit {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 24px;
-color: var(–text-muted);
-letter-spacing: 2px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
 }
 
-.freq-options {
-display: grid;
-grid-template-columns: 1fr 1fr 1fr;
-gap: 8px;
-}
-
+.freq-options { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 .freq-btn {
-background: var(–surface2);
-border: 1px solid var(–border);
-color: var(–text-dim);
-padding: 16px 8px;
-text-align: center;
-cursor: pointer;
-transition: all 0.15s;
-font-family: ‘Noto Sans JP’, sans-serif;
-font-size: 13px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 16px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 13px;
 }
-
 .freq-btn .freq-num {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 32px;
-display: block;
-line-height: 1;
-margin-bottom: 4px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  display: block;
+  line-height: 1;
+  margin-bottom: 4px;
 }
-
-.freq-btn.selected {
-background: var(–accent);
-border-color: var(–accent);
-color: #000;
-}
+.freq-btn.selected { background: var(--accent); border-color: var(--accent); color: #000; }
 
 .start-btn {
-width: 100%;
-background: var(–accent);
-color: #000;
-border: none;
-padding: 20px;
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 24px;
-letter-spacing: 4px;
-cursor: pointer;
-margin-top: 8px;
-transition: opacity 0.2s;
+  width: 100%;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  padding: 20px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 4px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: opacity 0.2s;
 }
-
 .start-btn:hover { opacity: 0.9; }
 .start-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
-/* ===== PROGRAM SCREEN ===== */
-#screen-program {
-background: var(–bg);
-}
+#screen-program { background: var(--bg); }
 
 .prog-header {
-background: var(–surface);
-padding: 20px 24px;
-border-bottom: 1px solid var(–border);
-display: flex;
-justify-content: space-between;
-align-items: center;
-position: sticky;
-top: 0;
-z-index: 10;
+  background: var(--surface);
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
-
 .prog-header-left .week-label {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 11px;
-letter-spacing: 4px;
-color: var(–accent);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--accent);
 }
-
 .prog-header-left .week-title {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 28px;
-line-height: 1;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  line-height: 1;
 }
 
 .reset-btn {
-background: none;
-border: 1px solid var(–border);
-color: var(–text-muted);
-padding: 8px 14px;
-font-family: ‘Noto Sans JP’, sans-serif;
-font-size: 11px;
-cursor: pointer;
-transition: all 0.15s;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 8px 14px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
 }
+.reset-btn:hover { border-color: var(--accent2); color: var(--accent2); }
 
-.reset-btn:hover {
-border-color: var(–accent2);
-color: var(–accent2);
-}
+.prog-body { padding: 24px; flex: 1; }
 
-.prog-body {
-padding: 24px;
-flex: 1;
-}
-
-/* Week tabs */
-.week-tabs {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 4px;
-margin-bottom: 24px;
-}
-
+.week-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 24px; }
 .week-tab {
-background: var(–surface2);
-border: 1px solid var(–border);
-color: var(–text-muted);
-padding: 12px;
-text-align: center;
-cursor: pointer;
-font-family: ‘Noto Sans JP’, sans-serif;
-font-size: 13px;
-transition: all 0.15s;
-position: relative;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 13px;
+  transition: all 0.15s;
+  position: relative;
 }
-
-.week-tab.active {
-background: var(–surface);
-border-color: var(–accent);
-color: var(–text);
-}
-
-.week-tab .tab-status {
-font-size: 10px;
-color: var(–text-muted);
-display: block;
-margin-top: 2px;
-}
-
+.week-tab.active { background: var(--surface); border-color: var(--accent); color: var(--text); }
+.week-tab .tab-status { font-size: 10px; color: var(--text-muted); display: block; margin-top: 2px; }
 .week-tab .tab-badge {
-position: absolute;
-top: -6px;
-right: -6px;
-width: 16px;
-height: 16px;
-background: var(–green);
-border-radius: 50%;
-font-size: 9px;
-display: flex;
-align-items: center;
-justify-content: center;
-color: #000;
-font-weight: 700;
+  position: absolute; top: -6px; right: -6px;
+  width: 16px; height: 16px;
+  background: var(--green); border-radius: 50%;
+  font-size: 9px; display: flex; align-items: center; justify-content: center;
+  color: #000; font-weight: 700;
 }
 
-/* Freq selector inside program */
 .freq-selector {
-background: var(–surface);
-border: 1px solid var(–border);
-padding: 20px;
-margin-bottom: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+  margin-bottom: 24px;
 }
-
 .freq-selector .fs-label {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 11px;
-letter-spacing: 3px;
-color: var(–accent);
-margin-bottom: 12px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px; letter-spacing: 3px; color: var(--accent); margin-bottom: 12px;
 }
-
-.freq-selector .fs-sub {
-font-size: 12px;
-color: var(–text-muted);
-margin-bottom: 16px;
-line-height: 1.6;
-}
-
-.fs-options {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 8px;
-}
-
+.freq-selector .fs-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6; }
+.fs-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .fs-btn {
-background: var(–surface2);
-border: 1px solid var(–border);
-color: var(–text-dim);
-padding: 14px 8px;
-text-align: center;
-cursor: pointer;
-font-family: ‘Noto Sans JP’, sans-serif;
-font-size: 13px;
-transition: all 0.15s;
+  background: var(--surface2); border: 1px solid var(--border); color: var(--text-dim);
+  padding: 14px 8px; text-align: center; cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif; font-size: 13px; transition: all 0.15s;
 }
+.fs-btn .fs-num { font-family: 'Bebas Neue', sans-serif; font-size: 28px; display: block; line-height: 1; margin-bottom: 2px; }
+.fs-btn.selected { background: var(--accent); border-color: var(--accent); color: #000; }
 
-.fs-btn .fs-num {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 28px;
-display: block;
-line-height: 1;
-margin-bottom: 2px;
-}
+.sessions-container { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+.session-card { background: var(--surface); border: 1px solid var(--border); overflow: hidden; transition: border-color 0.2s; }
+.session-card.completed { border-color: var(--green); opacity: 0.6; }
+.session-card.active-session { border-color: var(--accent); }
 
-.fs-btn.selected {
-background: var(–accent);
-border-color: var(–accent);
-color: #000;
-}
+.session-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; cursor: pointer; }
+.session-left .session-num { font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 3px; color: var(--text-muted); }
+.session-left .session-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; line-height: 1; }
+.session-badge { font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 2px; padding: 6px 12px; border: 1px solid var(--border); color: var(--text-muted); }
+.session-badge.done { background: var(--green); border-color: var(--green); color: #000; }
+.session-badge.current { background: var(--accent); border-color: var(--accent); color: #000; }
 
-/* Session cards */
-.sessions-container {
-display: flex;
-flex-direction: column;
-gap: 12px;
-margin-bottom: 24px;
-}
+.session-details { display: none; padding: 0 20px 20px; border-top: 1px solid var(--border); }
+.session-details.open { display: block; }
 
-.session-card {
-background: var(–surface);
-border: 1px solid var(–border);
-overflow: hidden;
-transition: border-color 0.2s;
-}
-
-.session-card.completed {
-border-color: var(–green);
-opacity: 0.6;
-}
-
-.session-card.active-session {
-border-color: var(–accent);
-}
-
-.session-header {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 16px 20px;
-cursor: pointer;
-}
-
-.session-left .session-num {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 11px;
-letter-spacing: 3px;
-color: var(–text-muted);
-}
-
-.session-left .session-title {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 22px;
-line-height: 1;
-}
-
-.session-badge {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 13px;
-letter-spacing: 2px;
-padding: 6px 12px;
-border: 1px solid var(–border);
-color: var(–text-muted);
-}
-
-.session-badge.done {
-background: var(–green);
-border-color: var(–green);
-color: #000;
-}
-
-.session-badge.current {
-background: var(–accent);
-border-color: var(–accent);
-color: #000;
-}
-
-.session-details {
-display: none;
-padding: 0 20px 20px;
-border-top: 1px solid var(–border);
-}
-
-.session-details.open {
-display: block;
-}
-
-.sets-table {
-width: 100%;
-border-collapse: collapse;
-margin: 16px 0;
-}
-
-.sets-table th {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 11px;
-letter-spacing: 3px;
-color: var(–text-muted);
-text-align: left;
-padding: 0 0 10px;
-border-bottom: 1px solid var(–border);
-}
-
-.sets-table td {
-padding: 12px 0;
-border-bottom: 1px solid var(–border);
-font-size: 14px;
-}
-
-.sets-table td:first-child {
-color: var(–text-muted);
-font-size: 12px;
-}
-
-.sets-table td.weight {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 28px;
-color: var(–accent);
-line-height: 1;
-}
-
-.sets-table td.scheme {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 20px;
-color: var(–text);
-}
-
-.sets-table td.pct {
-font-size: 12px;
-color: var(–text-muted);
-text-align: right;
-}
+.sets-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+.sets-table th { font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 3px; color: var(--text-muted); text-align: left; padding: 0 0 10px; border-bottom: 1px solid var(--border); }
+.sets-table td { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.sets-table td:first-child { color: var(--text-muted); font-size: 12px; }
+.sets-table td.weight { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--accent); line-height: 1; }
+.sets-table td.scheme { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--text); }
+.sets-table td.pct { font-size: 12px; color: var(--text-muted); text-align: right; }
 
 .complete-session-btn {
-width: 100%;
-background: none;
-border: 1px solid var(–accent);
-color: var(–accent);
-padding: 16px;
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 18px;
-letter-spacing: 3px;
-cursor: pointer;
-transition: all 0.15s;
-margin-top: 8px;
+  width: 100%; background: none; border: 1px solid var(--accent); color: var(--accent);
+  padding: 16px; font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 3px;
+  cursor: pointer; transition: all 0.15s; margin-top: 8px;
 }
+.complete-session-btn:hover { background: var(--accent); color: #000; }
+.complete-session-btn.done { background: var(--green); border-color: var(--green); color: #000; cursor: default; }
 
-.complete-session-btn:hover {
-background: var(–accent);
-color: #000;
-}
-
-.complete-session-btn.done {
-background: var(–green);
-border-color: var(–green);
-color: #000;
-cursor: default;
-}
-
-/* Week action */
-.week-action {
-background: var(–surface);
-border: 1px solid var(–border);
-padding: 20px;
-margin-bottom: 24px;
-}
-
-.week-action .wa-label {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 11px;
-letter-spacing: 3px;
-color: var(–text-muted);
-margin-bottom: 8px;
-}
-
-.week-action .wa-title {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 20px;
-margin-bottom: 12px;
-}
-
-.week-action .wa-desc {
-font-size: 12px;
-color: var(–text-muted);
-line-height: 1.7;
-margin-bottom: 16px;
-}
-
-.wa-btn-row {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 8px;
-}
-
-.wa-btn {
-padding: 14px;
-border: 1px solid var(–border);
-background: none;
-color: var(–text);
-font-family: ‘Noto Sans JP’, sans-serif;
-font-size: 13px;
-cursor: pointer;
-transition: all 0.15s;
-}
-
-.wa-btn.primary {
-background: var(–accent);
-border-color: var(–accent);
-color: #000;
-}
-
-.wa-btn.danger {
-border-color: var(–orange);
-color: var(–orange);
-}
-
+.week-action { background: var(--surface); border: 1px solid var(--border); padding: 20px; margin-bottom: 24px; }
+.week-action .wa-label { font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 3px; color: var(--text-muted); margin-bottom: 8px; }
+.week-action .wa-title { font-family: 'Bebas Neue', sans-serif; font-size: 20px; margin-bottom: 12px; }
+.week-action .wa-desc { font-size: 12px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px; }
+.wa-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wa-btn { padding: 14px; border: 1px solid var(--border); background: none; color: var(--text); font-family: 'Noto Sans JP', sans-serif; font-size: 13px; cursor: pointer; transition: all 0.15s; }
+.wa-btn.primary { background: var(--accent); border-color: var(--accent); color: #000; }
+.wa-btn.danger { border-color: var(--orange); color: var(--orange); }
 .wa-btn:hover { opacity: 0.8; }
 
-/* Info box */
-.info-box {
-background: var(–surface);
-border-left: 3px solid var(–accent);
-padding: 16px;
-margin-bottom: 16px;
-}
+.info-box { background: var(--surface); border-left: 3px solid var(--accent); padding: 16px; margin-bottom: 16px; }
+.info-box .ib-title { font-family: 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: 2px; color: var(--accent); margin-bottom: 6px; }
+.info-box p { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
 
-.info-box .ib-title {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 14px;
-letter-spacing: 2px;
-color: var(–accent);
-margin-bottom: 6px;
-}
+.progress-bar-container { background: var(--surface2); height: 4px; margin-bottom: 24px; position: relative; }
+.progress-bar-fill { height: 100%; background: var(--accent); transition: width 0.5s ease; }
+.progress-label { font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 3px; color: var(--text-muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
 
-.info-box p {
-font-size: 12px;
-color: var(–text-muted);
-line-height: 1.7;
-}
+#screen-complete { justify-content: center; align-items: center; padding: 48px 24px; text-align: center; }
+.complete-icon { font-size: 64px; margin-bottom: 24px; }
+.complete-title { font-family: 'Bebas Neue', sans-serif; font-size: 56px; line-height: 0.9; margin-bottom: 16px; }
+.complete-title span { color: var(--accent); }
+.complete-desc { font-size: 14px; color: var(--text-muted); line-height: 1.8; max-width: 300px; margin: 0 auto 32px; }
+.restart-btn { background: var(--accent); color: #000; border: none; padding: 18px 48px; font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 3px; cursor: pointer; }
 
-/* Progress bar */
-.progress-bar-container {
-background: var(–surface2);
-height: 4px;
-margin-bottom: 24px;
-position: relative;
-}
+.divider { height: 1px; background: var(--border); margin: 24px 0; }
 
-.progress-bar-fill {
-height: 100%;
-background: var(–accent);
-transition: width 0.5s ease;
-}
-
-.progress-label {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 11px;
-letter-spacing: 3px;
-color: var(–text-muted);
-margin-bottom: 8px;
-display: flex;
-justify-content: space-between;
-}
-
-/* COMPLETE SCREEN */
-#screen-complete {
-justify-content: center;
-align-items: center;
-padding: 48px 24px;
-text-align: center;
-}
-
-.complete-icon {
-font-size: 64px;
-margin-bottom: 24px;
-}
-
-.complete-title {
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 56px;
-line-height: 0.9;
-margin-bottom: 16px;
-}
-
-.complete-title span { color: var(–accent); }
-
-.complete-desc {
-font-size: 14px;
-color: var(–text-muted);
-line-height: 1.8;
-max-width: 300px;
-margin: 0 auto 32px;
-}
-
-.restart-btn {
-background: var(–accent);
-color: #000;
-border: none;
-padding: 18px 48px;
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 20px;
-letter-spacing: 3px;
-cursor: pointer;
-}
-
-/* Divider */
-.divider {
-height: 1px;
-background: var(–border);
-margin: 24px 0;
-}
-
-/* Toast */
 .toast {
-position: fixed;
-bottom: 24px;
-left: 50%;
-transform: translateX(-50%) translateY(80px);
-background: var(–accent);
-color: #000;
-padding: 12px 24px;
-font-family: ‘Bebas Neue’, sans-serif;
-font-size: 16px;
-letter-spacing: 2px;
-transition: transform 0.3s ease;
-z-index: 100;
-white-space: nowrap;
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--accent); color: #000;
+  padding: 12px 24px; font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px; letter-spacing: 2px; transition: transform 0.3s ease;
+  z-index: 100; white-space: nowrap;
 }
-
 .toast.show { transform: translateX(-50%) translateY(0); }
 </style>
-
 </head>
 <body>
-
-<!-- SETUP SCREEN -->
 
 <div id="screen-setup" class="screen active">
   <div class="setup-header">
@@ -684,22 +314,14 @@ white-space: nowrap;
       <label>DEFAULT FREQUENCY</label>
       <div class="sublabel">週に何回トレーニングできるか（目安）</div>
       <div class="freq-options">
-        <button class="freq-btn" data-freq="1" onclick="selectFreq(1)">
-          <span class="freq-num">1</span>回/週
-        </button>
-        <button class="freq-btn selected" data-freq="2" onclick="selectFreq(2)">
-          <span class="freq-num">2</span>回/週
-        </button>
-        <button class="freq-btn" data-freq="3" onclick="selectFreq(3)">
-          <span class="freq-num">3</span>回/週
-        </button>
+        <button class="freq-btn" data-freq="1" onclick="selectFreq(1)"><span class="freq-num">1</span>回/週</button>
+        <button class="freq-btn selected" data-freq="2" onclick="selectFreq(2)"><span class="freq-num">2</span>回/週</button>
+        <button class="freq-btn" data-freq="3" onclick="selectFreq(3)"><span class="freq-num">3</span>回/週</button>
       </div>
     </div>
     <button class="start-btn" onclick="startProgram()">START PROGRAM</button>
   </div>
 </div>
-
-<!-- PROGRAM SCREEN -->
 
 <div id="screen-program" class="screen">
   <div class="prog-header">
@@ -710,7 +332,6 @@ white-space: nowrap;
     <button class="reset-btn" onclick="confirmReset()">リセット</button>
   </div>
   <div class="prog-body">
-    <!-- Progress -->
     <div class="progress-label">
       <span>OVERALL PROGRESS</span>
       <span id="progress-text">0%</span>
@@ -718,28 +339,17 @@ white-space: nowrap;
     <div class="progress-bar-container">
       <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
     </div>
-
-```
-<!-- Week tabs -->
-<div class="week-tabs">
-  <button class="week-tab active" id="tab-week1" onclick="switchWeek(1)">
-    WEEK 1
-    <span class="tab-status" id="tab-status-1">進行中</span>
-  </button>
-  <button class="week-tab" id="tab-week2" onclick="switchWeek(2)">
-    WEEK 2
-    <span class="tab-status" id="tab-status-2">未開始</span>
-  </button>
-</div>
-
-<!-- Week content -->
-<div id="week-content"></div>
-```
-
+    <div class="week-tabs">
+      <button class="week-tab active" id="tab-week1" onclick="switchWeek(1)">
+        WEEK 1<span class="tab-status" id="tab-status-1">進行中</span>
+      </button>
+      <button class="week-tab" id="tab-week2" onclick="switchWeek(2)">
+        WEEK 2<span class="tab-status" id="tab-status-2">未開始</span>
+      </button>
+    </div>
+    <div id="week-content"></div>
   </div>
 </div>
-
-<!-- COMPLETE SCREEN -->
 
 <div id="screen-complete" class="screen">
   <div class="complete-icon">🏆</div>
@@ -748,11 +358,7 @@ white-space: nowrap;
   <button class="restart-btn" onclick="restart()">NEW CYCLE</button>
 </div>
 
-<!-- Toast -->
-
 <div class="toast" id="toast"></div>
-
-<!-- Modal -->
 
 <div id="modal-overlay" onclick="overlayClick(event)" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:200; align-items:flex-end; justify-content:center;">
   <div style="background:#1e1e1e; border-top:2px solid #e8ff00; width:100%; max-width:480px; padding:28px 24px 40px;">
@@ -766,7 +372,6 @@ white-space: nowrap;
 </div>
 
 <script>
-// ===== DATA =====
 const PROGRAM = {
   week1: {
     sessions3: [
@@ -805,11 +410,8 @@ const RULES = {
   }
 };
 
-// ===== STATE =====
 let state = {
-  rm: 120,
-  defaultFreq: 2,
-  currentWeek: 1,
+  rm: 120, defaultFreq: 2, currentWeek: 1,
   weeks: {
     1: { freq: null, completed: [], done: false, retried: false },
     2: { freq: null, completed: [], done: false, retried: false }
@@ -818,20 +420,12 @@ let state = {
 
 function loadState() {
   const saved = localStorage.getItem('smolov-adapted-v2');
-  if (saved) {
-    try { state = JSON.parse(saved); } catch(e) {}
-  }
+  if (saved) { try { state = JSON.parse(saved); } catch(e) {} }
 }
 
-function saveState() {
-  localStorage.setItem('smolov-adapted-v2', JSON.stringify(state));
-}
+function saveState() { localStorage.setItem('smolov-adapted-v2', JSON.stringify(state)); }
 
-// ===== HELPERS =====
-function calcWeight(rm, pct) {
-  const raw = rm * pct / 100;
-  return Math.round(raw / 2.5) * 2.5;
-}
+function calcWeight(rm, pct) { return Math.round(rm * pct / 100 / 2.5) * 2.5; }
 
 function getSessionsForWeek(week, freq) {
   const key = `sessions${freq}`;
@@ -840,8 +434,7 @@ function getSessionsForWeek(week, freq) {
 
 function showToast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
+  t.textContent = msg; t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2500);
 }
 
@@ -850,7 +443,6 @@ function showScreen(id) {
   document.getElementById(id).classList.add('active');
 }
 
-// ===== SETUP =====
 let selectedFreq = 2;
 
 function selectFreq(f) {
@@ -862,36 +454,23 @@ function selectFreq(f) {
 function startProgram() {
   const rm = parseInt(document.getElementById('rm-input').value);
   if (!rm || rm < 40) { showToast('1RMを入力してください'); return; }
-  state.rm = rm;
-  state.defaultFreq = selectedFreq;
-  state.currentWeek = 1;
+  state.rm = rm; state.defaultFreq = selectedFreq; state.currentWeek = 1;
   state.weeks = {
     1: { freq: null, completed: [], done: false, retried: false },
     2: { freq: null, completed: [], done: false, retried: false }
   };
-  saveState();
-  showScreen('screen-program');
-  renderProgram();
+  saveState(); showScreen('screen-program'); renderProgram();
 }
 
-// ===== PROGRAM =====
-function renderProgram() {
-  updateHeader();
-  updateTabs();
-  updateProgress();
-  renderWeekContent(state.currentWeek);
-}
+function renderProgram() { updateHeader(); updateTabs(); updateProgress(); renderWeekContent(state.currentWeek); }
 
-function updateHeader() {
-  document.getElementById('header-week-title').textContent = `WEEK ${state.currentWeek}`;
-}
+function updateHeader() { document.getElementById('header-week-title').textContent = `WEEK ${state.currentWeek}`; }
 
 function updateProgress() {
   let total = 0, done = 0;
   [1, 2].forEach(w => {
     const freq = state.weeks[w].freq || state.defaultFreq;
-    const sessions = getSessionsForWeek(w, freq);
-    total += sessions.length;
+    total += getSessionsForWeek(w, freq).length;
     done += state.weeks[w].completed.length;
   });
   const pct = total > 0 ? Math.round(done / total * 100) : 0;
@@ -905,120 +484,75 @@ function updateTabs() {
     const statusEl = document.getElementById(`tab-status-${w}`);
     const wData = state.weeks[w];
     tab.classList.toggle('active', state.currentWeek === w);
-
-    // badge
     const badge = tab.querySelector('.tab-badge');
     if (badge) badge.remove();
-
-    if (wData.done) {
-      statusEl.textContent = '完了 ✓';
-      statusEl.style.color = 'var(--green)';
-    } else if (w === state.currentWeek) {
-      statusEl.textContent = '進行中';
-      statusEl.style.color = 'var(--accent)';
-    } else if (w < state.currentWeek) {
-      statusEl.textContent = '完了 ✓';
-      statusEl.style.color = 'var(--green)';
-    } else {
-      statusEl.textContent = '未開始';
-      statusEl.style.color = 'var(--text-muted)';
-    }
+    if (wData.done) { statusEl.textContent = '完了 ✓'; statusEl.style.color = 'var(--green)'; }
+    else if (w === state.currentWeek) { statusEl.textContent = '進行中'; statusEl.style.color = 'var(--accent)'; }
+    else if (w < state.currentWeek) { statusEl.textContent = '完了 ✓'; statusEl.style.color = 'var(--green)'; }
+    else { statusEl.textContent = '未開始'; statusEl.style.color = 'var(--text-muted)'; }
   });
 }
 
-function switchWeek(w) {
-  state.currentWeek = w;
-  saveState();
-  renderProgram();
-}
+function switchWeek(w) { state.currentWeek = w; saveState(); renderProgram(); }
 
 function renderWeekContent(week) {
   const container = document.getElementById('week-content');
   const wData = state.weeks[week];
   const freq = wData.freq || state.defaultFreq;
   const sessions = getSessionsForWeek(week, freq);
-
   let html = '';
 
-  // Freq selector (if not locked)
   if (!wData.done) {
-    html += `
-      <div class="freq-selector">
-        <div class="fs-label">THIS WEEK'S FREQUENCY</div>
-        <div class="fs-sub">今週の予定回数を選ぶ。後から変更できる（完了セッションがリセットされる）。</div>
-        <div class="fs-options">
-          <button class="fs-btn ${freq===2?'selected':''}" onclick="setWeekFreq(${week},2)">
-            <span class="fs-num">2</span>回バージョン
-          </button>
-          <button class="fs-btn ${freq===3?'selected':''}" onclick="setWeekFreq(${week},3)">
-            <span class="fs-num">3</span>回バージョン
-          </button>
-        </div>
-      </div>`;
+    html += `<div class="freq-selector">
+      <div class="fs-label">THIS WEEK'S FREQUENCY</div>
+      <div class="fs-sub">今週の予定回数を選ぶ。後から変更できる（完了セッションがリセットされる）。</div>
+      <div class="fs-options">
+        <button class="fs-btn ${freq===2?'selected':''}" onclick="setWeekFreq(${week},2)"><span class="fs-num">2</span>回バージョン</button>
+        <button class="fs-btn ${freq===3?'selected':''}" onclick="setWeekFreq(${week},3)"><span class="fs-num">3</span>回バージョン</button>
+      </div>
+    </div>`;
   }
 
-  // Sessions
   html += '<div class="sessions-container">';
   sessions.forEach((s, i) => {
     const isDone = wData.completed.includes(i);
     const isCurrent = !isDone && wData.completed.length === i;
     const weight = calcWeight(state.rm, s.pct);
-
-    html += `
-      <div class="session-card ${isDone?'completed':''} ${isCurrent?'active-session':''}" id="session-card-${week}-${i}">
-        <div class="session-header" onclick="toggleSession(${week},${i})">
-          <div class="session-left">
-            <div class="session-num">SESSION ${i+1} OF ${sessions.length}</div>
-            <div class="session-title">${s.title}</div>
-          </div>
-          <div class="session-badge ${isDone?'done':isCurrent?'current':''}">
-            ${isDone ? 'DONE' : isCurrent ? 'NEXT' : 'WAIT'}
-          </div>
+    html += `<div class="session-card ${isDone?'completed':''} ${isCurrent?'active-session':''}" id="session-card-${week}-${i}">
+      <div class="session-header" onclick="toggleSession(${week},${i})">
+        <div class="session-left">
+          <div class="session-num">SESSION ${i+1} OF ${sessions.length}</div>
+          <div class="session-title">${s.title}</div>
         </div>
-        <div class="session-details ${isCurrent?'open':''}" id="session-detail-${week}-${i}">
-          <table class="sets-table">
-            <tr>
-              <th>SET</th><th>WEIGHT</th><th>SCHEME</th><th style="text-align:right">%1RM</th>
-            </tr>
-            ${Array.from({length: s.sets}, (_,si) => `
-            <tr>
-              <td>${si+1}</td>
-              <td class="weight">${weight}<small style="font-size:14px"> kg</small></td>
-              <td class="scheme">${s.reps} reps</td>
-              <td class="pct">${s.pct}%</td>
-            </tr>`).join('')}
-          </table>
-          <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">メモ：${s.note}</div>
-          ${!isDone ? `
-          <button class="complete-session-btn" onclick="completeSession(${week},${i})">
-            ✓ セッション完了
-          </button>` : `
-          <button class="complete-session-btn done" disabled>✓ 完了済み</button>`}
+        <div class="session-badge ${isDone?'done':isCurrent?'current':''}">
+          ${isDone ? 'DONE' : isCurrent ? 'NEXT' : 'WAIT'}
         </div>
-      </div>`;
+      </div>
+      <div class="session-details ${isCurrent?'open':''}" id="session-detail-${week}-${i}">
+        <table class="sets-table">
+          <tr><th>SET</th><th>WEIGHT</th><th>SCHEME</th><th style="text-align:right">%1RM</th></tr>
+          ${Array.from({length: s.sets}, (_,si) => `
+          <tr>
+            <td>${si+1}</td>
+            <td class="weight">${weight}<small style="font-size:14px"> kg</small></td>
+            <td class="scheme">${s.reps} reps</td>
+            <td class="pct">${s.pct}%</td>
+          </tr>`).join('')}
+        </table>
+        <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">メモ：${s.note}</div>
+        ${!isDone
+          ? `<button class="complete-session-btn" onclick="completeSession(${week},${i})">✓ セッション完了</button>`
+          : `<button class="complete-session-btn done" disabled>✓ 完了済み</button>`}
+      </div>
+    </div>`;
   });
   html += '</div>';
 
-  // Week status / action
   const completed = wData.completed.length;
   const total = sessions.length;
-
   if (!wData.done) {
-    html += renderWeekAction(week, completed, total);
-  } else {
-    html += `<div class="info-box">
-      <div class="ib-title">WEEK ${week} COMPLETE</div>
-      <p>${RULES[`week${week}`][freq <= 2 ? 2 : 3]}</p>
-    </div>`;
-  }
-
-  container.innerHTML = html;
-}
-
-function renderWeekAction(week, completed, total) {
-  const rule = RULES[`week${week}`];
-  return `
-    <div class="week-action">
+    const rule = RULES[`week${week}`];
+    html += `<div class="week-action">
       <div class="wa-label">WEEK RULES</div>
       <div class="wa-title">週の終わりに判定する</div>
       <div class="wa-desc">
@@ -1031,40 +565,35 @@ function renderWeekAction(week, completed, total) {
         <button class="wa-btn danger" onclick="retryWeek(${week})">この週をやり直す</button>
       </div>
     </div>`;
+  } else {
+    html += `<div class="info-box">
+      <div class="ib-title">WEEK ${week} COMPLETE</div>
+      <p>${RULES[`week${week}`][freq <= 2 ? 2 : 3]}</p>
+    </div>`;
+  }
+
+  container.innerHTML = html;
 }
 
 function toggleSession(week, i) {
-  const detail = document.getElementById(`session-detail-${week}-${i}`);
-  detail.classList.toggle('open');
+  document.getElementById(`session-detail-${week}-${i}`).classList.toggle('open');
 }
 
 function setWeekFreq(week, freq) {
   if (state.weeks[week].completed.length > 0) {
-    showModal(
-      'FREQUENCY CHANGE',
-      '頻度を変えると、この週の完了済みセッションがリセットされます。続けますか？',
-      '変更する',
-      () => {
-        state.weeks[week].completed = [];
-        state.weeks[week].freq = freq;
-        saveState();
-        renderWeekContent(week);
-      }
-    );
+    showModal('FREQUENCY CHANGE', '頻度を変えると、この週の完了済みセッションがリセットされます。続けますか？', '変更する', () => {
+      state.weeks[week].completed = []; state.weeks[week].freq = freq;
+      saveState(); renderWeekContent(week);
+    });
     return;
   }
-  state.weeks[week].freq = freq;
-  saveState();
-  renderWeekContent(week);
+  state.weeks[week].freq = freq; saveState(); renderWeekContent(week);
 }
 
 function completeSession(week, i) {
   if (!state.weeks[week].completed.includes(i)) {
     state.weeks[week].completed.push(i);
-    saveState();
-    showToast('セッション完了！');
-    updateProgress();
-    renderWeekContent(week);
+    saveState(); showToast('セッション完了！'); updateProgress(); renderWeekContent(week);
   }
 }
 
@@ -1072,82 +601,37 @@ function finishWeek(week) {
   const wData = state.weeks[week];
   const freq = wData.freq || state.defaultFreq;
   const sessions = getSessionsForWeek(week, freq);
-  const completed = wData.completed.length;
-
   const doFinish = () => {
-    wData.done = true;
-    saveState();
-    if (week === 1) {
-      state.currentWeek = 2;
-      showToast('Week 1 完了。Week 2 へ！');
-      saveState();
-      renderProgram();
-    } else {
-      showToast('プログラム完了！');
-      setTimeout(() => showScreen('screen-complete'), 1000);
-    }
+    wData.done = true; saveState();
+    if (week === 1) { state.currentWeek = 2; showToast('Week 1 完了。Week 2 へ！'); saveState(); renderProgram(); }
+    else { showToast('プログラム完了！'); setTimeout(() => showScreen('screen-complete'), 1000); }
   };
+  if (wData.completed.length < sessions.length) {
+    showModal(`WEEK ${week} を完了にする`, `まだ ${sessions.length - wData.completed.length} セッション残っています。完了済み ${wData.completed.length} 回として週を終わらせますか？`, '完了にする', doFinish);
+  } else { doFinish(); }
+}
 
-  if (completed < sessions.length) {
-    showModal(
-      `WEEK ${week} を完了にする`,
-      `まだ ${sessions.length - completed} セッション残っています。\n完了済み ${completed} 回として週を終わらせますか？`,
-      '完了にする',
-      doFinish
-    );
-  } else {
-    doFinish();
-  }
+function retryWeek(week) {
+  showModal(`WEEK ${week} をやり直す`, '完了済みセッションがリセットされます。本当にやり直しますか？', 'やり直す', () => {
+    state.weeks[week].completed = []; state.weeks[week].done = false; state.weeks[week].retried = true;
+    saveState(); showToast(`Week ${week} リセット。もう1週やろう。`); renderWeekContent(week);
+  });
+}
+
+function confirmReset() {
+  showModal('FULL RESET', 'プログラムを最初からやり直しますか？\nすべての記録が消えます。', 'リセットする', () => { resetState(); showScreen('screen-setup'); });
 }
 
 function resetState() {
-  state = {
-    rm: 120,
-    defaultFreq: 2,
-    currentWeek: 1,
-    weeks: {
-      1: { freq: null, completed: [], done: false, retried: false },
-      2: { freq: null, completed: [], done: false, retried: false }
-    }
-  };
+  state = { rm: 120, defaultFreq: 2, currentWeek: 1, weeks: { 1: { freq: null, completed: [], done: false, retried: false }, 2: { freq: null, completed: [], done: false, retried: false } } };
   localStorage.removeItem('smolov-adapted-v2');
   document.getElementById('rm-input').value = 120;
   selectFreq(2);
 }
 
-function retryWeek(week) {
-  showModal(
-    `WEEK ${week} をやり直す`,
-    '完了済みセッションがリセットされます。本当にやり直しますか？',
-    'やり直す',
-    () => {
-      state.weeks[week].completed = [];
-      state.weeks[week].done = false;
-      state.weeks[week].retried = true;
-      saveState();
-      showToast(`Week ${week} リセット。もう1週やろう。`);
-      renderWeekContent(week);
-    }
-  );
-}
+function restart() { resetState(); showScreen('screen-setup'); }
 
-function confirmReset() {
-  showModal(
-    'FULL RESET',
-    'プログラムを最初からやり直しますか？\nすべての記録が消えます。',
-    'リセットする',
-    () => { resetState(); showScreen('screen-setup'); }
-  );
-}
-
-function restart() {
-  resetState();
-  showScreen('screen-setup');
-}
-
-// ===== MODAL =====
 let modalCallback = null;
-
 function showModal(title, body, confirmLabel, onConfirm) {
   document.getElementById('modal-title').textContent = title;
   document.getElementById('modal-body').textContent = body;
@@ -1155,34 +639,17 @@ function showModal(title, body, confirmLabel, onConfirm) {
   modalCallback = onConfirm;
   document.getElementById('modal-overlay').style.display = 'flex';
 }
+function execModal() { if (modalCallback) modalCallback(); closeModal(); }
+function closeModal() { document.getElementById('modal-overlay').style.display = 'none'; modalCallback = null; }
+function overlayClick(e) { if (e.target.id === 'modal-overlay') closeModal(); }
 
-function execModal() {
-  if (modalCallback) modalCallback();
-  closeModal();
-}
-
-function closeModal() {
-  document.getElementById('modal-overlay').style.display = 'none';
-  modalCallback = null;
-}
-
-function overlayClick(e) {
-  if (e.target.id === 'modal-overlay') closeModal();
-}
-
-// ===== INIT =====
 loadState();
-
-// Resume if in progress
 if (state.rm && (state.weeks[1].completed.length > 0 || state.weeks[2].completed.length > 0 || state.weeks[1].done)) {
-  showScreen('screen-program');
-  renderProgram();
+  showScreen('screen-program'); renderProgram();
 } else if (state.rm) {
-  // Setup was done but no sessions completed — go to setup
   document.getElementById('rm-input').value = state.rm;
   selectFreq(state.defaultFreq);
 }
 </script>
-
 </body>
 </html>
